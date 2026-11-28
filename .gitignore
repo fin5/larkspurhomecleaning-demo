@@ -1,6 +1,8 @@
 node_modules/
+__pycache__/
 *.log
 .DS_Store
 .env
 .env.*
 measure.html
+assets/img/_raw/
