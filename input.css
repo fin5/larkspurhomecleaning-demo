@@ -1,0 +1,334 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Larkspur Home Cleaning — custom layer.
+  Only the pieces Tailwind utilities don't express cleanly live here:
+  shared component classes, motion, and reduced-motion fallbacks.
+*/
+@layer base {
+  :root {
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: #F0E4D0;
+    color: #17301F;
+  }
+
+  :focus-visible {
+    outline: 2px solid #A34A28;
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  .skip-link {
+    @apply sr-only fixed left-4 top-4 z-50 rounded-lg bg-forest px-4 py-2 text-sm text-cream;
+  }
+  .skip-link:focus {
+    @apply not-sr-only;
+  }
+
+  .nav-link {
+    @apply relative py-1 text-[0.9rem] font-medium text-forest transition-colors duration-300;
+    transition-timing-function: var(--ease);
+  }
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-terracotta;
+    transition: transform 0.35s var(--ease);
+  }
+  .nav-link:hover,
+  .nav-link:focus-visible {
+    @apply text-terracotta;
+  }
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
+    @apply scale-x-100;
+  }
+
+  .eyebrow {
+    @apply flex items-center gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-terracotta;
+  }
+  .eyebrow-dot {
+    @apply inline-block h-1.5 w-1.5 rounded-full bg-terracotta;
+  }
+
+  .section-title {
+    @apply font-display text-[clamp(2rem,4.2vw,3.2rem)] font-medium leading-[1.1] tracking-[-0.035em] text-forest;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-lg bg-terracotta px-5 py-3 text-sm font-semibold text-white;
+    transition: background-color 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  .btn-primary:hover {
+    @apply bg-terracotta-dark;
+  }
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  .btn-quiet {
+    @apply inline-flex items-center gap-2 rounded-lg border border-forest/25 bg-transparent px-5 py-3 text-sm font-semibold text-forest;
+    transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  .btn-quiet:hover {
+    @apply border-forest/50 bg-forest/5;
+  }
+  .btn-quiet:active {
+    transform: scale(0.98);
+  }
+
+  .text-link {
+    @apply font-semibold text-forest underline decoration-terracotta/60 decoration-1 underline-offset-4;
+    transition: color 0.3s var(--ease), text-decoration-color 0.3s var(--ease);
+  }
+  .text-link:hover,
+  .text-link:focus-visible {
+    @apply text-terracotta;
+    text-decoration-color: #A34A28;
+  }
+
+  .image-frame {
+    @apply rounded-[20px] border border-forest/10 bg-sand/60;
+  }
+
+  /* Nested surfaces: a quiet outer tray around the inner form panel. */
+  .card-shell {
+    @apply rounded-[22px] border border-forest/10 bg-sand p-1.5;
+  }
+  .card-core {
+    @apply rounded-[16px] bg-cream px-6 py-8 sm:px-8 sm:py-7;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-forest/12 bg-white/60 px-3 py-1.5 text-xs font-medium text-forest;
+  }
+
+  .field-group {
+    @apply mb-3;
+  }
+  .field-group label {
+    @apply mb-1.5 block text-sm font-medium text-forest;
+  }
+  .field {
+    @apply block w-full rounded-lg border border-forest/15 bg-white px-3.5 py-2.5 text-[0.95rem] text-ink placeholder:text-muted/60;
+    transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+  .field:hover {
+    @apply border-forest/30;
+  }
+  .field:focus {
+    @apply border-terracotta outline-none;
+    box-shadow: 0 0 0 3px rgba(163, 74, 40, 0.14);
+  }
+  .field[aria-invalid='true'] {
+    @apply border-terracotta;
+    box-shadow: 0 0 0 3px rgba(163, 74, 40, 0.1);
+  }
+  .field-hint {
+    @apply mt-1.5 text-xs text-muted;
+  }
+  .field-error {
+    @apply mt-1 text-xs text-terracotta;
+  }
+  .field-error:empty {
+    @apply hidden;
+  }
+  .form-status {
+    @apply mt-4 hidden text-sm leading-relaxed;
+  }
+  .form-status.is-visible {
+    @apply block;
+  }
+  .form-status.is-success {
+    @apply text-forest;
+  }
+  .form-status.is-error {
+    @apply text-terracotta;
+  }
+
+  .service-row {
+    @apply grid gap-2 border-b border-forest/12 py-7 first:pt-0 sm:grid-cols-[auto_1fr_auto] sm:gap-5;
+  }
+  .service-index {
+    @apply font-display text-sm text-terracotta sm:pt-1;
+  }
+  .service-price {
+    @apply w-fit rounded-full bg-sand px-3 py-1 text-xs font-semibold text-forest sm:mt-1 sm:justify-self-end;
+  }
+
+  .timeline {
+    @apply pl-7;
+  }
+  .timeline-line {
+    @apply absolute left-0 top-2 h-[calc(100%-2rem)] w-px origin-top bg-forest/30;
+    transform: scaleY(0);
+    transition: transform 1.1s var(--ease-soft);
+  }
+  .timeline.is-visible .timeline-line {
+    transform: scaleY(1);
+  }
+  .timeline-step {
+    @apply relative pb-11 last:pb-0;
+  }
+  .timeline-dot {
+    @apply absolute -left-[1.9rem] top-1.5 h-3 w-3 rounded-full border-2 border-forest bg-sand;
+  }
+  .step-number {
+    @apply font-display text-sm text-terracotta;
+  }
+
+  .reason-row {
+    @apply flex gap-3 border-b border-forest/12 py-4 text-[0.95rem] leading-relaxed last:border-b-0;
+  }
+
+  .area-tag {
+    @apply rounded-full border border-forest/15 bg-cream px-3 py-1.5 text-xs font-medium text-forest;
+  }
+  .contact-link {
+    @apply inline-flex items-center gap-2 text-forest underline decoration-forest/25 decoration-1 underline-offset-4;
+    transition: color 0.3s var(--ease), text-decoration-color 0.3s var(--ease);
+  }
+  .contact-link:hover,
+  .contact-link:focus-visible {
+    @apply text-terracotta;
+    text-decoration-color: #A34A28;
+  }
+
+  .faq-item {
+    @apply border-b border-forest/12;
+  }
+  .faq-item summary {
+    @apply flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-lg leading-snug tracking-[-0.01em] text-forest sm:text-xl;
+  }
+  .faq-item summary:hover {
+    @apply text-terracotta;
+  }
+  .faq-icon {
+    @apply relative h-4 w-4 shrink-0 text-terracotta;
+  }
+  .faq-icon span {
+    @apply absolute left-0 top-1/2 h-px w-4 bg-current;
+    transition: transform 0.35s var(--ease);
+  }
+  .faq-icon span:last-child {
+    transform: rotate(90deg);
+  }
+  .faq-item[open] .faq-icon span:last-child {
+    transform: rotate(0deg);
+  }
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s var(--ease);
+  }
+  .faq-item[open] .faq-panel {
+    grid-template-rows: 1fr;
+  }
+  .faq-item.is-closing .faq-panel {
+    grid-template-rows: 0fr;
+  }
+  .faq-panel > div {
+    overflow: hidden;
+  }
+  .faq-panel p {
+    @apply max-w-2xl pb-5 pr-8 text-sm leading-relaxed text-muted;
+  }
+
+  .social-link {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-lg border border-forest/15 text-forest;
+    transition: border-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  .social-link:hover {
+    @apply border-terracotta text-terracotta;
+    transform: translateY(-2px);
+  }
+
+  .menu-toggle {
+    @apply relative flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-lg border border-forest/15 text-forest;
+  }
+  .menu-bar {
+    @apply block h-px w-5 bg-current;
+    transition: transform 0.3s var(--ease);
+  }
+  .menu-toggle[aria-expanded='true'] .menu-bar:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded='true'] .menu-bar:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+  .mobile-nav {
+    @apply border-t border-forest/10 bg-cream px-5 pb-5 pt-2;
+  }
+  .mobile-nav a {
+    @apply block border-b border-forest/10 py-3 text-sm font-medium text-forest last:border-b-0;
+  }
+  .mobile-bar {
+    @apply fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t border-forest/10 bg-cream/95 px-4 py-3;
+  }
+}
+
+/* Load-in: hero items rise in sequence. CSS only. */
+@keyframes lark-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-rise {
+  animation: lark-rise 0.75s var(--ease-soft) both;
+  animation-delay: calc(var(--i) * 100ms);
+}
+
+/* Scroll reveal: set by IntersectionObserver, once per element. */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s var(--ease-soft), transform 0.7s var(--ease-soft);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* One privilege: if scripting is off, nothing should be hidden. */
+.no-js .reveal {
+  opacity: 1;
+  transform: none;
+}
+.no-js .timeline-line {
+  transform: scaleY(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .hero-rise, .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .timeline-line { transform: scaleY(1) !important; }
+  .faq-panel, .faq-item[open] .faq-panel {
+    grid-template-rows: none;
+  }
+}

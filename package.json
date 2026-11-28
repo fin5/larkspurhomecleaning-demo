@@ -1,0 +1,13 @@
+{
+  "name": "larkspur-home-cleaning",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static landing page for the fictional Larkspur Home Cleaning demo.",
+  "scripts": {
+    "build": "tailwindcss -i ./input.css -o ./assets/css/styles.css --minify",
+    "watch": "tailwindcss -i ./input.css -o ./assets/css/styles.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
